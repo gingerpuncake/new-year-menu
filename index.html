@@ -1,155 +1,300 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f3eadb">
-<title>Новогодний стол — меню и список покупок</title>
-<style>
-:root{--bg:#f3eadb;--paper:#fffaf1;--ink:#302d27;--muted:#777064;--red:#a83d35;--green:#46634b;--line:#e6dac8;--gold:#c49b58}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
-header{padding:58px 20px 44px;text-align:center;background:radial-gradient(ellipse at top,rgba(255,255,255,.55),transparent 65%)}
-.eyebrow{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--green)}
-h1{font-size:clamp(38px,7vw,68px);font-weight:400;line-height:1.04;margin:16px 0 12px;letter-spacing:-.04em}
-h1 span{color:var(--red);font-style:italic}.subtitle{color:var(--muted);max-width:520px;margin:0 auto}
-.ornament{color:var(--red);font-size:20px;letter-spacing:.5em;margin-top:22px}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 16px 28px}
-nav a,.action{font:600 12px Arial,sans-serif;letter-spacing:.04em;text-decoration:none;color:var(--green);border:1px solid #c9cbb8;border-radius:99px;padding:10px 15px;background:transparent}
-nav a:hover,.action:hover{background:var(--green);color:white}
-main{max-width:1050px;margin:auto;padding:0 20px 70px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:18px 0 22px}
-h2{font-size:29px;font-weight:400;margin:0} .section-note{font:12px Arial,sans-serif;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.dish{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:23px 24px 21px;position:relative;box-shadow:0 5px 18px rgba(67,48,25,.035)}
-.dish-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.dish h3{font-size:23px;line-height:1.15;font-weight:400;margin:0 0 15px}
-.number{font:11px Arial,sans-serif;color:var(--red);letter-spacing:.12em;padding-top:4px;white-space:nowrap}
-.dish h4{font:700 10px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--green);margin:18px 0 8px}
-.ingredients{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}
-.ingredients li{font:14px/1.35 Arial,sans-serif;color:#514c42;display:block}
-.ingredient-check{display:flex;gap:9px;align-items:flex-start;cursor:pointer;font:14px/1.35 Arial,sans-serif;color:#514c42;text-transform:none;letter-spacing:0;font-weight:400;margin:0}
-.ingredient-check input{appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:0 0 17px;margin:0;margin-top:1px;border:1.5px solid #b8b29f;border-radius:5px;background:#fffdf8;cursor:pointer;position:relative}
-.ingredient-check input:checked{background:var(--green);border-color:var(--green)}
-.ingredient-check input:checked:after{content:"✓";position:absolute;inset:-1px 0 0;color:white;font: bold 13px/16px Arial,sans-serif;text-align:center}
-.ingredient-check:has(input:checked) span{text-decoration:line-through;color:#999487}
-.recipe{font:14px/1.55 Arial,sans-serif;color:#5d574d;margin:0}
-.dish-actions{display:flex;gap:8px;margin-top:17px}
-.small-btn{border:0;background:transparent;color:var(--muted);font:11px Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:3px}
-.small-btn:hover{color:var(--red)}
-.add-wrap{text-align:center;margin:24px 0 54px}
-.primary{border:0;border-radius:99px;background:var(--red);color:white;padding:13px 22px;font:600 13px Arial,sans-serif;cursor:pointer;box-shadow:0 5px 14px #a83d3522}
-.primary:hover{background:#87312b}
-.pantry{background:#e8e8d9;border-radius:15px;padding:25px 28px;margin-top:12px}
-.pantry h3{font-size:22px;font-weight:400;margin:0 0 13px}
-.pantry-list{display:flex;flex-wrap:wrap;gap:9px}
-.pantry-item{font:13px Arial,sans-serif;border:1px solid #c8cdbb;border-radius:99px;padding:8px 12px;color:#475643}
-.shopping-summary{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:23px 25px}
-.shopping-summary h3{font-size:22px;font-weight:400;margin:0 0 13px}
-.shopping-summary .eyebrow{margin-bottom:7px}
-.shopping-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
-.shopping-list li{font:13px/1.4 Arial,sans-serif;color:#514c42;padding:7px 0;border-bottom:1px solid var(--line)}
-.shopping-list li span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-.shopping-empty{font:13px Arial,sans-serif;color:var(--muted);margin:0}
-.shopping-summary details{margin-top:22px;border-top:1px solid var(--line);padding-top:17px}
-.shopping-summary summary{cursor:pointer;color:var(--green);font:700 12px Arial,sans-serif;letter-spacing:.07em;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.shopping-summary summary::-webkit-details-marker{display:none}
-.shopping-summary summary:after{content:"＋";font-size:16px}
-.shopping-summary details[open] summary:after{content:"−"}
-.shopping-summary details .shopping-list{margin-top:13px}
-@media(max-width:520px){.shopping-list{grid-template-columns:1fr}}
 
-footer{text-align:center;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.08em;padding:26px}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);width:min(560px,calc(100% - 28px));padding:25px;box-shadow:0 20px 70px #302d2733}
-dialog::backdrop{background:#27251f77}
-dialog h2{font-size:25px;margin-bottom:18px}
-label{display:block;font:700 11px Arial,sans-serif;color:var(--green);letter-spacing:.1em;text-transform:uppercase;margin:13px 0 6px}
-input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:#fffdf8;padding:11px 12px;font:14px Arial,sans-serif;color:var(--ink)}
-textarea{min-height:90px;resize:vertical}
-.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
-.secondary{border:1px solid var(--line);border-radius:99px;padding:11px 17px;background:transparent;color:var(--muted);cursor:pointer}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.dish{padding:21px}.section-head{align-items:flex-start;flex-direction:column}header{padding-top:43px}.ingredients{grid-template-columns:1fr 1fr}}
-@media(max-width:390px){.ingredients{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-  <div class="eyebrow">Праздничное меню · 31 декабря</div>
-  <h1>Наш <span>новогодний</span><br>стол</h1>
-  <p class="subtitle">Все блюда, продукты и рецепты — в одном месте. Чтобы готовить спокойно и ничего не забыть.</p>
-  <div class="ornament">✳ ✳ ✳</div>
-</header>
-<nav><a href="#menu">Меню</a><a href="#pantry">Уже есть дома</a><a href="#menu" onclick="setTimeout(()=>document.getElementById('addDish').click(),0)">＋ Добавить блюдо</a></nav>
-<main>
-  <div class="section-head" id="menu"><div><div class="eyebrow">Что будет на столе</div><h2>Праздничное меню</h2></div><div class="section-note" id="dishCount"></div></div>
-  <div class="grid" id="dishGrid"></div>
-  <div class="add-wrap"><button class="primary" id="addDish">＋ Добавить блюдо</button></div>
-  <section class="pantry" id="pantry"><div class="eyebrow">Проверить перед заказом</div><h3>Уже есть дома</h3><div class="pantry-list">
-    <span class="pantry-item">Соль</span><span class="pantry-item">Чёрный перец</span><span class="pantry-item">Растительное масло</span><span class="pantry-item">Тимьян / розмарин</span>
-  </div></section>
-  <section class="shopping-summary" id="shoppingSummary">
-    <div class="eyebrow">Список покупок</div>
-    <h3>Уже куплено</h3>
-    <ul class="shopping-list" id="boughtList"></ul>
-    <details>
-      <summary><span>Ещё нужно купить</span><span id="remainingCount"></span></summary>
-      <ul class="shopping-list" id="remainingList"></ul>
-    </details>
-  </section>
-</main>
-<footer>СОБИРАЕМ ВКУСНЫЙ НОВЫЙ ГОД · С ТЕПЛОМ</footer>
-<dialog id="dishDialog">
-  <form id="dishForm">
-    <h2 id="formTitle">Новое блюдо</h2>
-    <label for="dishName">Название блюда</label><input id="dishName" required placeholder="Например, запечённые овощи">
-    <label for="dishIngredients">Продукты и количество</label><textarea id="dishIngredients" required placeholder="Картофель — 500 г&#10;Морковь — 2 шт.&#10;Соль — по вкусу"></textarea>
-    <label for="dishRecipe">Рецепт приготовления</label><textarea id="dishRecipe" required placeholder="Опишите шаги приготовления..."></textarea>
-    <div class="form-actions"><button type="button" class="secondary" id="cancelForm">Отмена</button><button class="primary" type="submit">Сохранить блюдо</button></div>
-  </form>
-</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = 'https://cdaxatawpcmrabiicncs.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_7oSOAFl-1vs1aKriA6QjXg_n3mUJvqY';
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const initialDishes = [
-{name:"Оливье",items:["Картофель — 1 кг","Морковь — 4 шт.","Яйца — 4 шт.","Докторская колбаса — 300–400 г","Солёные огурцы / корнишоны — по вкусу","Горошек — 1 банка","Майонез — по вкусу"],recipe:"Картофель и морковь отварите в кожуре до мягкости, остудите и очистите. Яйца сварите вкрутую. Нарежьте овощи, яйца, колбасу и огурцы небольшими кубиками. Добавьте горошек без жидкости, заправьте майонезом, посолите и аккуратно перемешайте. Дайте салату настояться в холодильнике."},
-{name:"Салат с креветками",items:["Креветки — 400 г","Авокадо — 2 шт.","Помидоры черри — 250 г","Микс салата — 150 г","Лимон — 1 шт.","Оливковое масло — по вкусу","Дижонская горчица — по вкусу"],recipe:"Креветки быстро обжарьте или отварите до готовности, затем остудите. Черри разрежьте пополам, авокадо нарежьте кубиками и сбрызните лимонным соком. Смешайте оливковое масло, немного лимонного сока и дижонскую горчицу. Соедините салатные листья, овощи и креветки, полейте заправкой непосредственно перед подачей."},
-{name:"Профитроли с красной рыбой",items:["Мука — количество по рецепту заварного теста","Яйца — 3 шт.","Сливочное масло — 80 г","Вода и молоко — для теста","Крем-чиз — 150 г","Слабосолёная сёмга / форель — 200–300 г","Укроп — несколько веточек","Лимон — 1 шт."],recipe:"Для заварного теста нагрейте воду с молоком и маслом, всыпьте муку и энергично перемешайте до образования плотного комка. Немного остудите и по одному вмешайте яйца. Отсадите небольшие шарики на противень и выпекайте при 200 °C около 20–25 минут, не открывая духовку в начале выпечки. Остудите. Смешайте крем-чиз с укропом и небольшим количеством лимонного сока. Надрежьте профитроли, наполните кремом и добавьте кусочки рыбы."},
-{name:"Рулетики с ветчиной и сыром",items:["Ветчина — 250–300 г","Гауда — 150 г","Чеснок — 1–2 зубчика","Майонез или крем-чиз — по вкусу","Оливки — для шпажек"],recipe:"Сыр натрите на мелкой тёрке, добавьте измельчённый чеснок и немного майонеза или крем-чиза. На каждый ломтик ветчины выложите начинку и сверните рулетиком. Закрепите шпажкой с оливкой. До подачи храните в холодильнике."},
-{name:"Рулетики с прошуто и манго",items:["Прошуто — 100–120 г","Манго — 1 спелый","Крем-чиз — 100 г","Руккола — 100 г","Фисташки — 50–60 г"],recipe:"Манго очистите и нарежьте тонкими дольками. На ломтики прошуто нанесите немного крем-чиза, добавьте рукколу и манго. Сверните рулетиками. Фисташки крупно порубите и посыпьте закуску перед подачей."},
-{name:"Тарты с грушей и горгонзолой",items:["Слоёное тесто — 1 упаковка","Груши — 2 шт.","Горгонзола — 100–120 г","Мёд — по вкусу","Грецкие орехи — горсть"],recipe:"Разморозьте тесто и нарежьте квадратами или небольшими прямоугольниками. Слегка наметьте ножом бортики, не прорезая тесто насквозь. Выложите тонкие ломтики груши и кусочки горгонзолы. Выпекайте при 200 °C примерно 15–20 минут до золотистого цвета. Перед подачей добавьте мёд и рубленые грецкие орехи."},
-{name:"Тарталетки с камамбером",items:["Тарталетки — 12–16 шт.","Камамбер / бри — 120–150 г","Смородиновый или инжирный джем — по вкусу"],recipe:"Разложите в тарталетки кусочки сыра. Запеките 5–7 минут при 180 °C, пока сыр не станет мягким. Добавьте сверху немного джема и подавайте тёплыми."},
-{name:"Сырная тарелка",items:["Пармезан — 150–200 г","Гауда — 100 г","Камамбер — 50 г (частично для тарталеток)","Виноград — 300–400 г","Грецкие орехи — горсть","Мёд — для подачи"],recipe:"Достаньте сыры из холодильника за 20–30 минут до подачи. Пармезан нарежьте ломтиками или небольшими кусочками, гауду — треугольниками, камамбер — дольками. Разложите на доске, добавьте промытый виноград и орехи. Мёд подайте отдельно."},
-{name:"Мясная тарелка",items:["Буженина — по количеству гостей","Салями / хамон — по вкусу","Прошуто — оставшееся от закуски","Корнишоны — по вкусу","Оливки — по вкусу","Горчица и хрен — для подачи"],recipe:"Охлаждённое мясо нарежьте тонкими ломтиками. Разложите виды мяса группами, добавьте корнишоны и оливки. Горчицу и хрен подайте в небольших соусниках. Прошуто используйте из оставшегося после приготовления рулетиков."},
-{name:"Утка с апельсинами",items:["Утка — около 2 кг","Апельсины — 2–3 шт.","Чеснок — 1 головка","Мёд — 1–2 ст. л.","Соль — по вкусу","Тимьян / розмарин — несколько веточек"],recipe:"Утку обсушите, удалите лишний жир и натрите солью снаружи и внутри. Один апельсин нарежьте крупно и вложите внутрь вместе с частью чеснока и травами. Смешайте мёд, сок апельсина и измельчённый чеснок, смажьте утку. Запекайте при 180 °C ориентировочно 1,5–2 часа (время зависит от размера птицы), периодически поливая выделившимся соком. Готовность проверьте термометром в самой толстой части бедра: не менее 74 °C. Дайте мясу отдохнуть 10–15 минут перед нарезкой."},
-{name:"Картофельный гарнир",items:["Картофель — 0,5 кг","Растительное масло — 2–3 ст. л.","Розмарин — по вкусу","Соль — по вкусу"],recipe:"Картофель вымойте и нарежьте дольками. Обсушите, смешайте с растительным маслом, солью и розмарином. Разложите одним слоем на противне и запекайте при 200 °C около 30–40 минут, один раз перевернув, до золотистой корочки."},
-{name:"Десерт и финал",items:["Тирамису или крем-брюле — на выбор","Мандарины — 1 кг","Шоколад — для подачи"],recipe:"Выберите один основной десерт. Тирамису: приготовьте крем из маскарпоне, желтков и сахара, быстро окунайте савоярди в охлаждённый кофе, выкладывайте слоями с кремом и уберите в холодильник минимум на 4–6 часов; перед подачей посыпьте какао. Крем-брюле: прогрейте сливки с ванилью, смешайте с желтками и сахаром, разлейте по формочкам и готовьте на водяной бане при 150 °C до схватывания; охладите, перед подачей посыпьте сахаром и карамелизуйте горелкой. Дополните десерт мандаринами и шоколадом."}
+ {name:"Оливье",items:["Картофель — 1 кг","Морковь — 4 шт.","Яйца — 4 шт.","Докторская колбаса — 300–400 г","Солёные огурцы / корнишоны — по вкусу","Горошек — 1 банка","Майонез — по вкусу"],recipe:"Картофель и морковь отварите в кожуре до мягкости, остудите и очистите. Яйца сварите вкрутую. Нарежьте овощи, яйца, колбасу и огурцы небольшими кубиками. Добавьте горошек без жидкости, заправьте майонезом, посолите и аккуратно перемешайте. Дайте салату настояться в холодильнике."},
+ {name:"Салат с креветками",items:["Креветки — 400 г","Авокадо — 2 шт.","Помидоры черри — 250 г","Микс салата — 150 г","Лимон — 1 шт.","Оливковое масло — по вкусу","Дижонская горчица — по вкусу"],recipe:"Креветки быстро обжарьте или отварите до готовности, затем остудите. Черри разрежьте пополам, авокадо нарежьте кубиками и сбрызните лимонным соком. Смешайте оливковое масло, немного лимонного сока и дижонскую горчицу. Соедините салатные листья, овощи и креветки, полейте заправкой непосредственно перед подачей."},
+ {name:"Профитроли с красной рыбой",items:["Мука — количество по рецепту заварного теста","Яйца — 3 шт.","Сливочное масло — 80 г","Вода и молоко — для теста","Крем-чиз — 150 г","Слабосолёная сёмга / форель — 200–300 г","Укроп — несколько веточек","Лимон — 1 шт."],recipe:"Для заварного теста нагрейте воду с молоком и маслом, всыпьте муку и энергично перемешайте до образования плотного комка. Немного остудите и по одному вмешайте яйца. Отсадите небольшие шарики на противень и выпекайте при 200 °C около 20–25 минут, не открывая духовку в начале выпечки. Остудите. Смешайте крем-чиз с укропом и небольшим количеством лимонного сока. Надрежьте профитроли, наполните кремом и добавьте кусочки рыбы."},
+ {name:"Рулетики с ветчиной и сыром",items:["Ветчина — 250–300 г","Гауда — 150 г","Чеснок — 1–2 зубчика","Майонез или крем-чиз — по вкусу","Оливки — для шпажек"],recipe:"Сыр натрите на мелкой тёрке, добавьте измельчённый чеснок и немного майонеза или крем-чиза. На каждый ломтик ветчины выложите начинку и сверните рулетиком. Закрепите шпажкой с оливкой. До подачи храните в холодильнике."},
+ {name:"Рулетики с прошуто и манго",items:["Прошуто — 100–120 г","Манго — 1 спелый","Крем-чиз — 100 г","Руккола — 100 г","Фисташки — 50–60 г"],recipe:"Манго очистите и нарежьте тонкими дольками. На ломтики прошуто нанесите немного крем-чиза, добавьте рукколу и манго. Сверните рулетиками. Фисташки крупно порубите и посыпьте закуску перед подачей."},
+ {name:"Тарты с грушей и горгонзолой",items:["Слоёное тесто — 1 упаковка","Груши — 2 шт.","Горгонзола — 100–120 г","Мёд — по вкусу","Грецкие орехи — горсть"],recipe:"Разморозьте тесто и нарежьте квадратами или небольшими прямоугольниками. Слегка наметьте ножом бортики, не прорезая тесто насквозь. Выложите тонкие ломтики груши и кусочки горгонзолы. Выпекайте при 200 °C примерно 15–20 минут до золотистого цвета. Перед подачей добавьте мёд и рубленые грецкие орехи."},
+ {name:"Тарталетки с камамбером",items:["Тарталетки — 12–16 шт.","Камамбер / бри — 120–150 г","Смородиновый или инжирный джем — по вкусу"],recipe:"Разложите в тарталетки кусочки сыра. Запеките 5–7 минут при 180 °C, пока сыр не станет мягким. Добавьте сверху немного джема и подавайте тёплыми."},
+ {name:"Сырная тарелка",items:["Пармезан — 150–200 г","Гауда — 100 г","Камамбер — 50 г (частично для тарталеток)","Виноград — 300–400 г","Грецкие орехи — горсть","Мёд — для подачи"],recipe:"Достаньте сыры из холодильника за 20–30 минут до подачи. Пармезан нарежьте ломтиками или небольшими кусочками, гауду — треугольниками, камамбер — дольками. Разложите на доске, добавьте промытый виноград и орехи. Мёд подайте отдельно."},
+ {name:"Мясная тарелка",items:["Буженина — по количеству гостей","Салями / хамон — по вкусу","Прошуто — оставшееся от закуски","Корнишоны — по вкусу","Оливки — по вкусу","Горчица и хрен — для подачи"],recipe:"Охлаждённое мясо нарежьте тонкими ломтиками. Разложите виды мяса группами, добавьте корнишоны и оливки. Горчицу и хрен подайте в небольших соусниках. Прошуто используйте из оставшегося после приготовления рулетиков."},
+ {name:"Утка с апельсинами",items:["Утка — около 2 кг","Апельсины — 2–3 шт.","Чеснок — 1 головка","Мёд — 1–2 ст. л.","Соль — по вкусу","Тимьян / розмарин — несколько веточек"],recipe:"Утку обсушите, удалите лишний жир и натрите солью снаружи и внутри. Один апельсин нарежьте крупно и вложите внутрь вместе с частью чеснока и травами. Смешайте мёд, сок апельсина и измельчённый чеснок, смажьте утку. Запекайте при 180 °C ориентировочно 1,5–2 часа (время зависит от размера птицы), периодически поливая выделившимся соком. Готовность проверьте термометром в самой толстой части бедра: не менее 74 °C. Дайте мясу отдохнуть 10–15 минут перед нарезкой."},
+ {name:"Картофельный гарнир",items:["Картофель — 0,5 кг","Растительное масло — 2–3 ст. л.","Розмарин — по вкусу","Соль — по вкусу"],recipe:"Картофель вымойте и нарежьте дольками. Обсушите, смешайте с растительным маслом, солью и розмарином. Разложите одним слоем на противне и запекайте при 200 °C около 30–40 минут, один раз перевернув, до золотистой корочки."},
+ {name:"Десерт и финал",items:["Тирамису или крем-брюле — на выбор","Мандарины — 1 кг","Шоколад — для подачи"],recipe:"Выберите один основной десерт. Тирамису: приготовьте крем из маскарпоне, желтков и сахара, быстро окунайте савоярди в охлаждённый кофе, выкладывайте слоями с кремом и уберите в холодильник минимум на 4–6 часов; перед подачей посыпьте какао. Крем-брюле: прогрейте сливки с ванилью, смешайте с желтками и сахаром, разлейте по формочкам и готовьте на водяной бане при 150 °C до схватывания; охладите, перед подачей посыпьте сахаром и карамелизуйте горелкой. Дополните десерт мандаринами и шоколадом."}
 ];
-let dishes = [...initialDishes];
+
+let dishes = [];
 let editingIndex = null;
+let isReady = false;
+let saveTimer = null;
+let lastSavedData = '';
+
 const grid = document.getElementById('dishGrid');
 const dialog = document.getElementById('dishDialog');
 const form = document.getElementById('dishForm');
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function render(){
- grid.innerHTML = dishes.map((d,i)=>`<article class="dish"><div class="dish-top"><h3>${escapeHtml(d.name)}</h3><span class="number">${String(i+1).padStart(2,'0')}</span></div><h4>Продукты</h4><ul class="ingredients">${d.items.map((x,j)=>`<li><label class="ingredient-check"><input type="checkbox" data-dish="${i}" data-item="${j}" ${d.bought?.includes(j) ? 'checked' : ''}><span>${escapeHtml(x)}</span></label></li>`).join('')}</ul><h4>Как приготовить</h4><p class="recipe">${escapeHtml(d.recipe)}</p><div class="dish-actions"><button class="small-btn" onclick="editDish(${i})">Изменить</button><button class="small-btn" onclick="removeDish(${i})">Удалить</button></div></article>`).join('');
- document.getElementById('dishCount').textContent = `${dishes.length} блюд в меню`;
+
+const syncStatus = document.createElement('div');
+syncStatus.style.cssText =
+ 'text-align:center;font:12px Arial,sans-serif;color:#777064;padding:0 12px 18px';
+document.querySelector('nav').after(syncStatus);
+
+function setStatus(message, color) {
+ syncStatus.textContent = message;
+ syncStatus.style.color = color || '#777064';
+}
+
+function escapeHtml(s) {
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function render() {
+ grid.innerHTML = dishes.map((d,i)=>`
+ <article class="dish">
+  <div class="dish-top">
+   <h3>${escapeHtml(d.name)}</h3>
+   <span class="number">${String(i+1).padStart(2,'0')}</span>
+  </div>
+  <h4>Продукты</h4>
+  <ul class="ingredients">
+   ${d.items.map((x,j)=>`
+    <li>
+     <label class="ingredient-check">
+      <input type="checkbox" data-dish="${i}" data-item="${j}"
+       ${d.bought?.includes(j) ? 'checked' : ''}>
+      <span>${escapeHtml(x)}</span>
+     </label>
+    </li>`).join('')}
+  </ul>
+  <h4>Как приготовить</h4>
+  <p class="recipe">${escapeHtml(d.recipe)}</p>
+  <div class="dish-actions">
+   <button class="small-btn" onclick="editDish(${i})">Изменить</button>
+   <button class="small-btn" onclick="removeDish(${i})">Удалить</button>
+  </div>
+ </article>`).join('');
+
+ document.getElementById('dishCount').textContent =
+  `${dishes.length} блюд в меню`;
+
  const bought = [];
  const remaining = [];
+
  dishes.forEach(d=>d.items.forEach((item,j)=>{
-   const entry={item,dish:d.name};
-   if(d.bought?.includes(j)) bought.push(entry); else remaining.push(entry);
+  const entry = {item,dish:d.name};
+  if(d.bought?.includes(j)) bought.push(entry);
+  else remaining.push(entry);
  }));
- const boughtList=document.getElementById('boughtList');
- const remainingList=document.getElementById('remainingList');
- boughtList.innerHTML=bought.length ? bought.map(x=>`<li>${escapeHtml(x.item)}<span>${escapeHtml(x.dish)}</span></li>`).join('') : '<li class="shopping-empty">Пока ничего не отмечено — самое время начать покупки.</li>';
- remainingList.innerHTML=remaining.length ? remaining.map(x=>`<li>${escapeHtml(x.item)}<span>${escapeHtml(x.dish)}</span></li>`).join('') : '<li class="shopping-empty">Ура, все продукты отмечены как купленные!</li>';
- document.getElementById('remainingCount').textContent=`${remaining.length} поз.`;
+
+ document.getElementById('boughtList').innerHTML =
+  bought.length
+   ? bought.map(x=>`<li>${escapeHtml(x.item)}<span>${escapeHtml(x.dish)}</span></li>`).join('')
+   : '<li class="shopping-empty">Пока ничего не отмечено — самое время начать покупки.</li>';
+
+ document.getElementById('remainingList').innerHTML =
+  remaining.length
+   ? remaining.map(x=>`<li>${escapeHtml(x.item)}<span>${escapeHtml(x.dish)}</span></li>`).join('')
+   : '<li class="shopping-empty">Ура, все продукты отмечены как купленные!</li>';
+
+ document.getElementById('remainingCount').textContent =
+  `${remaining.length} поз.`;
 }
-grid.addEventListener('change',e=>{const box=e.target;if(box.matches('input[type="checkbox"][data-dish][data-item]')){const dish=dishes[Number(box.dataset.dish)];const item=Number(box.dataset.item);dish.bought=dish.bought||[];if(box.checked){if(!dish.bought.includes(item))dish.bought.push(item);}else{dish.bought=dish.bought.filter(x=>x!==item);}render();}});
-function openNew(){editingIndex=null;form.reset();document.getElementById('formTitle').textContent='Новое блюдо';dialog.showModal();}
-function editDish(i){editingIndex=i;const d=dishes[i];document.getElementById('dishName').value=d.name;document.getElementById('dishIngredients').value=d.items.join('\n');document.getElementById('dishRecipe').value=d.recipe;document.getElementById('formTitle').textContent='Изменить блюдо';dialog.showModal();}
-function removeDish(i){if(confirm(`Удалить «${dishes[i].name}» из меню?`)){dishes.splice(i,1);render();}}
+
+function scheduleSave() {
+ if (!isReady) return;
+
+ clearTimeout(saveTimer);
+ setStatus('Сохраняем изменения…');
+
+ saveTimer = setTimeout(saveToSupabase, 400);
+}
+
+async function saveToSupabase() {
+ if (!isReady) return;
+
+ saveTimer = null;
+ const data = {dishes};
+ const serialized = JSON.stringify(data);
+
+ try {
+  const {error} = await supabase
+   .from('new_year_menu_state')
+   .update({
+    data,
+    updated_at: new Date().toISOString()
+   })
+   .eq('id','shared');
+
+  if (error) throw error;
+
+  lastSavedData = serialized;
+  setStatus('✓ Все изменения сохранены и доступны на обоих устройствах', '#46634b');
+
+ } catch(error) {
+  console.error('Ошибка сохранения:',error);
+  setStatus('Не удалось сохранить изменения. Проверьте интернет.', '#a83d35');
+ }
+}
+
+async function loadFromSupabase() {
+ setStatus('Подключаем общий список…');
+
+ try {
+  const {data,error} = await supabase
+   .from('new_year_menu_state')
+   .select('data')
+   .eq('id','shared')
+   .single();
+
+  if (error) throw error;
+
+  if (data.data && Array.isArray(data.data.dishes)) {
+   dishes = data.data.dishes;
+  } else {
+   dishes = JSON.parse(JSON.stringify(initialDishes));
+  }
+
+  isReady = true;
+  render();
+
+  const serialized = JSON.stringify({dishes});
+
+  if (!data.data || !Array.isArray(data.data.dishes)) {
+   await saveToSupabase();
+  } else {
+   lastSavedData = serialized;
+   setStatus('✓ Общий список подключён', '#46634b');
+  }
+
+  subscribeToChanges();
+
+ } catch(error) {
+  console.error('Ошибка загрузки:',error);
+  setStatus('Ошибка подключения к общей базе. Обновите страницу.', '#a83d35');
+ }
+}
+
+function subscribeToChanges() {
+ supabase
+  .channel('shared-new-year-menu')
+  .on(
+   'postgres_changes',
+   {
+    event:'UPDATE',
+    schema:'public',
+    table:'new_year_menu_state',
+    filter:'id=eq.shared'
+   },
+   payload => {
+    if (!isReady || saveTimer) return;
+
+    const remoteData = payload.new.data;
+    if (!remoteData || !Array.isArray(remoteData.dishes)) return;
+
+    const serialized = JSON.stringify(remoteData);
+
+    if (serialized === lastSavedData) return;
+
+    dishes = remoteData.dishes;
+    lastSavedData = serialized;
+    render();
+    setStatus('✓ Список обновлён — получены изменения с другого устройства', '#46634b');
+   }
+  )
+  .subscribe(status => {
+   if (status === 'SUBSCRIBED') {
+    setStatus('✓ Общий список подключён', '#46634b');
+   }
+  });
+}
+
+grid.addEventListener('change',e=>{
+ const box = e.target;
+
+ if (!isReady) return;
+
+ if (box.matches('input[type="checkbox"][data-dish][data-item]')) {
+  const dish = dishes[Number(box.dataset.dish)];
+  const item = Number(box.dataset.item);
+
+  dish.bought = dish.bought || [];
+
+  if (box.checked) {
+   if (!dish.bought.includes(item)) dish.bought.push(item);
+  } else {
+   dish.bought = dish.bought.filter(x=>x!==item);
+  }
+
+  render();
+  scheduleSave();
+ }
+});
+
+function openNew() {
+ if (!isReady) return;
+
+ editingIndex = null;
+ form.reset();
+ document.getElementById('formTitle').textContent = 'Новое блюдо';
+ dialog.showModal();
+}
+
+function editDish(i) {
+ if (!isReady) return;
+
+ editingIndex = i;
+ const d = dishes[i];
+
+ document.getElementById('dishName').value = d.name;
+ document.getElementById('dishIngredients').value = d.items.join('\n');
+ document.getElementById('dishRecipe').value = d.recipe;
+ document.getElementById('formTitle').textContent = 'Изменить блюдо';
+
+ dialog.showModal();
+}
+
+function removeDish(i) {
+ if (!isReady) return;
+
+ if (confirm(`Удалить «${dishes[i].name}» из меню?`)) {
+  dishes.splice(i,1);
+  render();
+  scheduleSave();
+ }
+}
+
 document.getElementById('addDish').addEventListener('click',openNew);
-document.getElementById('cancelForm').addEventListener('click',()=>dialog.close());
-form.addEventListener('submit',e=>{e.preventDefault();const d={name:document.getElementById('dishName').value.trim(),items:document.getElementById('dishIngredients').value.split('\n').map(x=>x.trim()).filter(Boolean),recipe:document.getElementById('dishRecipe').value.trim()};if(editingIndex===null)dishes.push(d);else{d.bought=dishes[editingIndex].bought||[];dishes[editingIndex]=d;}render();dialog.close();});
-render();
+
+document.getElementById('cancelForm').addEventListener('click',()=>{
+ dialog.close();
+});
+
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ if (!isReady) return;
+
+ const d = {
+  name:document.getElementById('dishName').value.trim(),
+  items:document.getElementById('dishIngredients').value
+   .split('\n').map(x=>x.trim()).filter(Boolean),
+  recipe:document.getElementById('dishRecipe').value.trim()
+ };
+
+ if (editingIndex === null) {
+  dishes.push(d);
+ } else {
+  d.bought = dishes[editingIndex].bought || [];
+  dishes[editingIndex] = d;
+ }
+
+ render();
+ scheduleSave();
+ dialog.close();
+});
+
+document.getElementById('addDish').disabled = true;
+
+loadFromSupabase();
 </script>
-</body>
-</html>
